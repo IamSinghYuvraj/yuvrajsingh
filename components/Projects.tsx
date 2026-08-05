@@ -1,9 +1,11 @@
+import { useMemo, useState } from 'react';
 import { ExternalLink, Github } from 'lucide-react';
 import snapcastImg from '../assets/snapcast.png';
 import interviewerGptImg from '../assets/Interviewergpt.png';
 import clipzyImg from '../assets/clipzy.png';
 import madhusudhanImg from '../assets/madhusudan.png';
 import vptImg from '../assets/vptlibrary.png';
+import Reveal from './Reveal';
 
 const Projects = () => {
   const projects = [
@@ -56,21 +58,55 @@ const Projects = () => {
   
   ];
 
+  const allTechs = useMemo(
+    () => Array.from(new Set(projects.flatMap((p) => p.technologies))).sort(),
+    [projects]
+  );
+  const [activeFilter, setActiveFilter] = useState<string | null>(null);
+  const filteredProjects = activeFilter
+    ? projects.filter((p) => p.technologies.includes(activeFilter))
+    : projects;
+
   return (
     <section id="projects" className="py-20 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4 animate-fade-in-up">
+        <Reveal className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
             Projects
           </h2>
-        </div>
+        </Reveal>
+
+        <Reveal className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          <button
+            onClick={() => setActiveFilter(null)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+              activeFilter === null
+                ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white border-transparent shadow-lg shadow-blue-500/25'
+                : 'text-gray-300 border-gray-700 hover:border-gray-600 hover:text-white'
+            }`}
+          >
+            All
+          </button>
+          {allTechs.map((tech) => (
+            <button
+              key={tech}
+              onClick={() => setActiveFilter(tech)}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                activeFilter === tech
+                  ? 'bg-gradient-to-r from-blue-500 to-purple-600 text-white border-transparent shadow-lg shadow-blue-500/25'
+                  : 'text-gray-300 border-gray-700 hover:border-gray-600 hover:text-white'
+              }`}
+            >
+              {tech}
+            </button>
+          ))}
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
+            <Reveal key={project.id} delayMs={(index % 3) * 100}>
             <div
-              key={project.id}
-              className="group bg-gray-900/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-gray-700 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/20 animate-fade-in-up"
-              style={{ animationDelay: `${index * 0.2}s` }}
+              className="group bg-gray-900/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-gray-700 transition-all duration-500 hover:transform hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/20"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -126,8 +162,13 @@ const Projects = () => {
                 </div>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
+
+        {filteredProjects.length === 0 && (
+          <p className="text-center text-gray-400 mt-8">No projects match this filter yet.</p>
+        )}
       </div>
     </section>
   );

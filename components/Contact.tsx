@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Send, Github, Linkedin, Loader2, CheckCircle, XCircle } from 'lucide-react';
+import Reveal from './Reveal';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -83,14 +84,14 @@ const Contact = () => {
   return (
     <section id="contact" className="py-20 bg-gray-900/30 relative">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4 animate-fade-in-up">
+        <Reveal className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-4">
             Get In Touch
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <div className="space-y-6 animate-fade-in-left">
+          <Reveal direction="left" className="space-y-6">
             <div>
               <h3 className="text-xl font-semibold text-white mb-4">Let's Connect</h3>
               <p className="text-gray-300 mb-6">
@@ -134,9 +135,9 @@ const Contact = () => {
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-6 border border-gray-800 hover:border-gray-700 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20 animate-fade-in-right">
+          <Reveal direction="right" delayMs={150} className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-6 border border-gray-800 hover:border-gray-700 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <input
@@ -209,7 +210,7 @@ const Contact = () => {
                 </div>
               )}
             </form>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
