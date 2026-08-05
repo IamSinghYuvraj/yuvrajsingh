@@ -1,5 +1,6 @@
 import React from 'react';
 import { Briefcase, GraduationCap, Calendar } from 'lucide-react';
+import Reveal from './Reveal';
 
 type TimelineItem = {
   title: string;
@@ -83,28 +84,30 @@ const Experience: React.FC = () => {
   return (
     <section id="experience" className="relative py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <SectionHeader
-          icon={Briefcase}
-          title="Experience & Education"
-          subtitle="A snapshot of my professional journey and academic background."
-        />
+        <Reveal>
+          <SectionHeader
+            icon={Briefcase}
+            title="Experience & Education"
+            subtitle="A snapshot of my professional journey and academic background."
+          />
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div>
+          <Reveal direction="left">
             <div className="flex items-center gap-2 mb-6">
               <GraduationCap className="w-5 h-5 text-purple-400" />
               <h3 className="text-xl font-semibold">Education</h3>
             </div>
             <Timeline items={education} />
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal direction="right" delayMs={150}>
             <div className="flex items-center gap-2 mb-6">
               <Briefcase className="w-5 h-5 text-blue-400" />
               <h3 className="text-xl font-semibold">Experience</h3>
             </div>
             <Timeline items={work} />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
